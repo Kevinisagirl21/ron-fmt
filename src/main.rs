@@ -1,9 +1,9 @@
-use std::fs;
 use ron::ser::PrettyConfig;
+use std::fs;
 
 fn main() {
     let dir = std::env::args().nth(1).unwrap_or_else(|| ".".to_string());
-    
+
     match format_directory(&dir) {
         Ok(count) => println!("✓ Formatted {} RON file(s)", count),
         Err(e) => eprintln!("✗ Error: {}", e),
@@ -20,7 +20,7 @@ fn format_directory(dir: &str) -> Result<u32, Box<dyn std::error::Error>> {
         if path.is_dir() {
             // Recursively process subdirectories
             count += format_directory(path.to_str().unwrap())?;
-        } else if path.extension().map_or(false, |ext| ext == "ron") {
+        } else if path.extension().is_some_and(|ext| ext == "ron") {
             match format_ron_file(path.to_str().unwrap()) {
                 Ok(_) => {
                     println!("✓ Formatted: {}", path.display());
